@@ -1,15 +1,26 @@
 #include <stdio.h>
 
-int f(int a, int b)
+int combination(int n, int r)
 {
-    if (b == 0 || b == a) return 1;
-    return f(a - 1, b - 1) + f(a - 1, b);
+    /*0個選ぶ場合、またはすべて選ぶ場合は1通り*/
+    if (r == 0 || r == n) {
+        return 1;
+    }
+
+    /* 組み合わせの公式を使って再帰的に計算する*/
+    return combination(n - 1, r - 1)
+         + combination(n - 1, r);
 }
 
 int main(void)
 {
-    int x, y;
-    if (scanf("%d %d", &x, &y) != 2) return 0;
-    printf("%d\n", f(x, y));
+    int total, select;
+
+    if (scanf("%d %d", &total, &select) != 2) {
+        return 0;
+    }
+
+    printf("%d\n", combination(total, select));
+
     return 0;
 }
